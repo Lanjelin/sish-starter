@@ -1,0 +1,15 @@
+acme:
+  email_account: ${ACME_EMAIL}
+certificates:
+  - domains:
+      - ${SISH_DOMAIN}
+      - "*.${SISH_DOMAIN}"
+    name: ${SISH_CERT_NAME}
+    deploy_hook: sh /scripts/sync-ssl-certs.sh
+    profile: cloudflare
+profiles:
+  - name: cloudflare
+    provider: cloudflare
+    provider_options:
+      auth_token: ${CLOUDFLARE_AUTH_TOKEN}
+      auth_username: ${CLOUDFLARE_AUTH_USERNAME}

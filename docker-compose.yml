@@ -1,0 +1,49 @@
+services:
+  letsencrypt:
+    image: adferrand/dnsrobocert:latest
+    container_name: letsencrypt-dns
+    env_file:
+      - .env
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./data/letsencrypt:/etc/letsencrypt
+      - ./data/sish/ssl:/ssl
+      - ./letsencrypt-config.yml:/etc/dnsrobocert/config.yml
+      - ./sync-ssl-certs.sh:/scripts/sync-ssl-certs.sh:ro
+    restart: unless-stopped
+
+  sish:
+    image: antoniomika/sish:latest
+    container_name: sish
+    depends_on:
+      - letsencrypt
+    volumes:
+      - ./data/sish/pubkeys:/pubkeys
+      - ./data/sish/keys:/keys
+      - ./data/sish/ssl:/ssl
+      - ./data/sish/log:/tmp
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro
+    command: |
+      --ssh-address=:${SISH_SSH_PORT}
+      --http-address=:80
+      --https-address=:443
+      --https=true
+      --force-all-https=true
+      --https-certificate-directory=/ssl
+      --authentication-keys-directory=/pubkeys
+      --private-keys-directory=/keys
+      --bind-random-ports=false
+      --bind-random-subdomains=false
+      --authentication-password=""
+      --log-to-file=true
+      --log-to-file-path=/tmp/sish.log
+      --bind-any-host=true
+      --domain=${SISH_DOMAIN}
+      --verify-dns=false
+      --verify-ssl=false
+      --log-to-client=true
+      --idle-connection-timeout=600s
+      --https-certificate-directory-watch-interval=200ms
+    network_mode: host
+    restart: unless-stopped
