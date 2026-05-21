@@ -1,15 +1,15 @@
-# sish starter compose
+# sish starter stack
 
 This repository provides a Docker Compose setup for running [sish](https://github.com/antoniomika/sish) with DNS-based certificate management through [DNSroboCert](https://adferrand.github.io/dnsrobocert/).
 
-It is intended as a practical starting point with sensible defaults for a Linux host.
+It is intended as a practical Linux-first starting point with sensible defaults.
 
 ## What it does
 
 - Runs `sish` behind host networking
 - Requests and renews TLS certificates with DNSroboCert
-- Copies the issued certs into a shared directory that `sish` watches
-- Lets you keep the important values in `.env`
+- Copies issued certs into a shared directory that `sish` watches
+- Keeps the important values in `.env`
 
 ## Requirements
 
@@ -18,9 +18,9 @@ It is intended as a practical starting point with sensible defaults for a Linux 
 - A domain you control
 - A DNS provider supported by DNSroboCert
 
-This example is configured for Cloudflare.
+The included DNSroboCert configuration is set up for Cloudflare.
 
-## First run
+## Quick start
 
 1. Copy the example env file:
 
@@ -44,7 +44,7 @@ This example is configured for Cloudflare.
    cp ~/.ssh/id_ed25519.pub data/sish/pubkeys/
    ```
 
-   Add one `.pub` file per allowed client. The directory only needs the public keys, so no special ownership or restrictive permissions are required for the keys themselves. Normal readable permissions are fine.
+   Add one `.pub` file per allowed client. The directory only needs public keys, so no special ownership or restrictive permissions are required for the keys themselves. Normal readable permissions are fine.
 
 4. Start the stack:
 
@@ -52,7 +52,7 @@ This example is configured for Cloudflare.
    docker compose up -d
    ```
 
-The first start can take a few minutes. DNSroboCert must create the certificate before `sish` can use it, so the stack may come up before HTTPS is fully ready.
+The first start can take a few minutes. DNSroboCert must create the certificate before `sish` can use it, so the stack may appear up before HTTPS is fully ready.
 
 ## `.env` behavior
 
