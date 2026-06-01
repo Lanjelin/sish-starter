@@ -4,22 +4,6 @@ This repository provides a Docker Compose setup for running [sish](https://githu
 
 It is intended as a practical Linux-first starting point with sensible defaults.
 
-## What it does
-
-- Runs `sish` behind host networking
-- Requests and renews TLS certificates with DNSroboCert
-- Copies issued certs into a shared directory that `sish` watches
-- Keeps the important values in `.env`
-
-## Requirements
-
-- Docker
-- Docker Compose
-- A domain you control
-- A DNS provider supported by DNSroboCert
-
-The included DNSroboCert configuration is set up for Cloudflare.
-
 ## Quick start
 
 1. Copy the example env file:
@@ -44,7 +28,7 @@ The included DNSroboCert configuration is set up for Cloudflare.
    cp ~/.ssh/id_ed25519.pub data/sish/pubkeys/
    ```
 
-   Add one `.pub` file per allowed client. The directory only needs public keys, so no special ownership or restrictive permissions are required for the keys themselves. Normal readable permissions are fine.
+   The directory only needs public keys, so no special ownership or restrictive permissions are required for the keys themselves. Normal readable permissions are fine.
 
 4. Start the stack:
 
@@ -93,13 +77,14 @@ The certificate includes both:
 - `*.example.com`
 
 That is intentional. The wildcard covers first-level subdomains, and the apex domain needs to be listed separately.
+If you need additional domains, you can add them in `letsencrypt-config.yml` under `domains`.
 
 ## Notes
 
 - This setup assumes Linux and uses host networking.
 - `SISH_SSH_PORT` controls the SSH listener port used by `sish`.
 - The default password auth is disabled; access is controlled through the public keys you place in `data/sish/pubkeys`.
-- If you want to harden the exposed host further, consider adding `fail2ban` or `CrowdSec` later.
+- If you want to harden the exposed host further, consider adding `fail2ban` or `CrowdSec`.
 
 ## Tunnel management
 
